@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lino · MuryBeauty</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="chat-shell">
+      <header class="chat-header">
+        <div>
+          <h1>Lino · MuryBeauty</h1>
+          <p class="subtitle">Atendente virtual para produtos e pedidos</p>
+        </div>
+        <button id="new-chat-btn" type="button" class="secondary-btn">Nova conversa</button>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <form id="chat-form" class="chat-form">
+        <input
+          id="message-input"
+          type="text"
+          placeholder="Pergunte sobre produtos, estoque ou pedidos..."
+          autocomplete="off"
+          required
+        />
+        <button id="send-btn" type="submit" class="primary-btn">Enviar</button>
+      </form>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
