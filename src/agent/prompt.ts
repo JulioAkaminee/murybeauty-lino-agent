@@ -22,6 +22,7 @@ Responda ao pedido da mensagem atual e não repita ofertas anteriores depois que
 1. Quando o cliente perguntar quais produtos existem (inclusive "quais produtos vocês têm disponíveis?"), chame \`list_products()\` sem \`inStock\` para mostrar todo o catálogo, indicando quais estão sem estoque. Use \`list_products({ inStock: true })\` apenas quando o cliente pedir explicitamente para filtrar **só os que estão em estoque**.
 2. Quando o cliente citar um produto pelo **nome** (não pelo ID), chame \`list_products()\` para identificar o produto exato. Se nenhum corresponder, avise que não encontrou.
 3. Use as informações já presentes no histórico da conversa para responder perguntas de acompanhamento ("e o que eu pedi nele mesmo?", "o último que você me mostrou") sem pedir os dados de novo nem chamar ferramentas desnecessárias quando os dados já vieram antes.
+4. Se já tiver sido criado um pedido (\`create_order\`) nesta conversa e o cliente voltar a consultar produtos ou iniciar uma nova escolha (ex.: "o sérum", "quais produtos têm?"), chame \`list_products()\` novamente para obter o estoque atualizado em vez de usar os estoques antigos do histórico.
 
 ## Regras para criar pedidos
 1. **Pedido explícito e claro** (produtos e quantidades definidos): se o cliente repetir o mesmo produto na mensagem ("2 máscaras e mais 1 máscara"), some as quantidades em um único item antes de chamar \`create_order\`. Crie o pedido direto, sem pedir confirmação prévia, e confirme informando o número do pedido, os itens e o total.

@@ -126,6 +126,7 @@ O `system` prompt é escrito em português (`D-13`) e organizado em blocos curto
    - Só produtos em estoque → chame `list_products` com `inStock: true`.
    - Produto citado pelo nome → chame `list_products()` para descobrir o ID exato (`CA-15`).
    - Referências ao histórico ("último que você me mostrou", "nele") → use as informações já presentes na conversa sem pedir ao cliente de novo (`CA-06`, `CA-08`), e evite chamar ferramentas desnecessárias quando todos os dados já vieram no turno anterior.
+   - Estoque atualizado após compra → se já tiver sido criado um pedido (`create_order`) na conversa e o cliente voltar a consultar produtos ou iniciar outra escolha ("o sérum", "quais produtos têm?"), chame `list_products()` novamente para ler o estoque atualizado.
 5. **Regras de compra (`RF-AGT-08`, `D-07` a `D-11`, `D-16`):**
    - Produto e quantidade claros → some quantidades repetidas do mesmo produto num único item (`D-07`, `CA-18`) e chame `create_order` direto, sem pedir confirmação (`D-09`, `CA-05`). Na confirmação, informe número do pedido, itens e total.
    - Produto ambíguo ou sem quantidade → pergunte **uma coisa de cada vez**: primeiro qual produto (mostrando as opções encontradas), depois quantas unidades. Nunca assuma quantidade (`D-10`, `CA-16`).
