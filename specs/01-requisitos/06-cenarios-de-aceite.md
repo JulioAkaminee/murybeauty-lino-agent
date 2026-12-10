@@ -17,7 +17,7 @@ São os testes que provam que o Lino funciona. Cada cenário diz o que o cliente
 | CA-01 | Listar | "Quais produtos vocês têm disponíveis?" | `list_products` (todos) | Lista os produtos com preço e indica quais estão sem estoque | RF-AGT-01, RF-API-01 |
 | CA-02 | Listar | "Me mostra só os produtos que estão em estoque." | `list_products` (só com estoque) | Os produtos sem estoque não aparecem | RF-API-01.2, D-06 |
 | CA-03 | Detalhar | "Me conta mais sobre o produto 3." | `get_product(3)` | Mostra nome, descrição, categoria, preço e estoque | RF-API-02 |
-| CA-04 | Detalhar | "E quanto custa o produto 2?" | `get_product(2)` | Responde o preço do produto 2 | RF-AGT-03 |
+| CA-04 | Detalhar | "E quanto custa o produto 2?" | Usa o histórico se o preço já estiver nele. Caso precise consultar, chama `get_product(2)` | Responde o preço do produto 2 | RF-AGT-03 |
 | CA-05 | Criar | "Quero comprar 2 unidades do produto 1 e 1 unidade do produto 4." | `create_order([{1, 2}, {4, 1}])` | Cria direto e confirma com número do pedido, itens e total | RF-AGT-08.1, D-09 |
 | CA-06 | Criar | "Adiciona também 3 unidades do último que você me mostrou." | nenhuma, até o cliente confirmar | Identifica pelo histórico o **produto 2** (o último detalhado, no CA-04) e diz o nome dele. Explica que não altera o pedido feito e oferece um pedido novo com 3 unidades desse produto | RF-AGT-03.2, RF-AGT-08.5, D-11, D-16 |
 | CA-07 | Consultar | "Qual o status do pedido 1042?" | `get_order_status(1042)` | Responde o status em português | RF-AGT-04.3 |

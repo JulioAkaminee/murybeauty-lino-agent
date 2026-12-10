@@ -101,20 +101,20 @@ Se `inStock=true` e todos estiverem esgotados, devolve `{ "products": [] }`.
 
 ### `POST /orders`
 
-- **Body esperado:**
+O corpo da requisição é uma lista JSON de itens.
 
 ```json
-{
-  "items": [
-    { "productId": 1, "quantity": 2 },
-    { "productId": 4, "quantity": 1 }
-  ]
-}
+[
+  { "productId": 1, "quantity": 2 },
+  { "productId": 4, "quantity": 1 }
+]
 ```
+
+A API também aceita a lista dentro de `{ "items": [...] }` para chamadas que já usam esse formato.
 
 - **Ordem estrita de validação (tudo ou nada, `RF-API-04.2` a `RF-API-04.8`):**
   1. **JSON malformado:** erro de sintaxe no body → `400 INVALID_JSON`.
-  2. **Estrutura do payload:** body não é objeto, ou `items` ausente/não é array/array vazio → `400 INVALID_ORDER_PAYLOAD`.
+  2. **Estrutura do payload**. Uma lista ausente, inválida ou vazia resulta em `400 INVALID_ORDER_PAYLOAD`.
   3. **Cada item:** `productId` e `quantity` devem ser inteiros positivos (`Number.isInteger(n) && n > 0`) → `400 INVALID_ORDER_ITEM`.
   4. **Produto repetido (`D-07`, `RF-API-04.3`):** se um mesmo `productId` aparecer mais de uma vez em `items` → `400 DUPLICATE_PRODUCT` com `details.duplicateProductIds`.
   5. **Existência de todos os produtos (`RF-API-04.4`):** verifica todos os `productId`s; se algum faltar → `404 PRODUCT_NOT_FOUND` com `details.missingProductIds`.

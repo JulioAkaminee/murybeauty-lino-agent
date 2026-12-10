@@ -101,12 +101,10 @@ describe('API da MuryBeauty', () => {
     const resCreate = await fetch(`${baseUrl}/orders`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        items: [
-          { productId: 1, quantity: 2 },
-          { productId: 4, quantity: 1 },
-        ],
-      }),
+      body: JSON.stringify([
+        { productId: 1, quantity: 2 },
+        { productId: 4, quantity: 1 },
+      ]),
     });
     assert.equal(resCreate.status, 201);
     const created = (await resCreate.json()) as Order;

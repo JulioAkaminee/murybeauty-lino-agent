@@ -54,18 +54,19 @@ function toProductSummary(product: Product): ProductSummary {
 function validateOrderPayload(
   body: unknown,
 ): { ok: true; items: RequestedOrderItem[] } | { ok: false; status: number; code: ApiErrorCode; message: string; details?: Record<string, unknown> } {
-  if (!isPlainObject(body) || !Array.isArray(body.items) || body.items.length === 0) {
+  const items = isPlainObject(body) ? body.items : body;
+  if (!Array.isArray(items) || items.length === 0) {
     return {
       ok: false,
       status: 400,
       code: 'INVALID_ORDER_PAYLOAD',
-      message: 'O pedido deve informar uma lista não vazia em "items".',
+      message: 'O pedido deve informar uma lista não vazia de itens.',
     };
   }
 
   const parsedItems: RequestedOrderItem[] = [];
-  for (let index = 0; index < body.items.length; index++) {
-    const rawItem = body.items[index];
+  for (let index = 0; index < items.length; index++) {
+    const rawItem = items[index];
     if (
       !isPlainObject(rawItem) ||
       typeof rawItem.productId !== 'number' ||

@@ -22,20 +22,21 @@ export async function requestStoreApi(
   const timeoutMs = options.timeoutMs ?? 5000;
 
   let response: Response;
+  let rawText: string;
   try {
     response = await fetch(`${baseUrl}${path}`, {
       ...init,
       signal: AbortSignal.timeout(timeoutMs),
     });
+    rawText = await response.text();
   } catch {
     return {
       ok: false,
       status: 0,
-      errorText: 'Não foi possível conectar ao sistema da loja no momento (serviço indisponível).',
+      errorText: 'Não foi possível receber a resposta do sistema da loja no momento (serviço indisponível).',
     };
   }
 
-  const rawText = await response.text();
   let parsed: unknown;
   if (rawText.length > 0) {
     try {

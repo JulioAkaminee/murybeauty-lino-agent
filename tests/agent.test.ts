@@ -86,6 +86,44 @@ describe('Loop do agente Lino', () => {
     assert.equal(hasThinkingPreserved, true);
   });
 
+  it('continua a conversa se a leitura da resposta da loja falhar (RF-AGT-09)', async (t) => {
+    const response = new Response();
+    t.mock.method(response, 'text', async () => {
+      throw new Error('Conexão interrompida durante a leitura');
+    });
+    t.mock.method(globalThis, 'fetch', async () => response);
+
+    const agent = createAgent({
+      createMessage: async ({ messages }) => {
+        if (messages.length === 1) {
+          return makeMessage('tool_use', [
+            {
+              type: 'tool_use',
+              id: 'tu_catalog',
+              name: 'list_products',
+              input: {},
+              caller: { type: 'direct' },
+            },
+          ]);
+        }
+
+        const results = messages[2];
+        assert.equal(results?.role, 'user');
+        assert.ok(Array.isArray(results?.content));
+        const result = results.content[0];
+        assert.ok(result?.type === 'tool_result');
+        assert.equal(result.tool_use_id, 'tu_catalog');
+        assert.equal(result.is_error, true);
+        return makeMessage('end_turn', [{ type: 'text', text: 'Posso ajudar.', citations: null }]);
+      },
+    });
+
+    const first = await agent.sendMessage('conv-interrupted', 'Quais produtos vocês têm?');
+    assert.equal(first.toolsCalled[0]?.ok, false);
+    const next = await agent.sendMessage('conv-interrupted', 'Vocês consultam pedidos?');
+    assert.equal(next.reply, 'Posso ajudar.');
+  });
+
   it('isola conversas e limpa memória no resetConversation (RF-AGT-03.3, CA-20)', async () => {
     const historySizes: number[] = [];
     const agent = createAgent({

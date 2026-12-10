@@ -99,7 +99,7 @@ flowchart TD
 - `GET /products` e `GET /products?inStock=true` — lista o catálogo ou filtra estoque `> 0` no servidor.
 - `GET /products/:id` — detalhes completos do produto (categoria, descrição, preço e estoque).
 - `GET /orders/:id` — status, itens congelados na compra e total do pedido.
-- `POST /orders` — validação tudo-ou-nada (payload, duplicatas, existência e estoque de todos os itens antes de baixar estoque).
+- `POST /orders` recebe uma lista `[{ productId, quantity }]` e valida todos os itens antes de baixar o estoque.
 
 ### As 4 ferramentas do agente (`src/tools/`)
 - `list_products` (`{ inStock? }`)
