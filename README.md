@@ -10,6 +10,14 @@ O **Lino** é um agente conversacional em português que atende clientes da loja
 >
 > Durante o desenvolvimento, usei **Claude**, **Codex (OpenAI)** e **Antigravity** como apoio. Na aplicação, o Lino usa **Claude Sonnet 5.5** pela API da Anthropic.
 
+## Demonstração
+
+O Lino lista o catálogo, informa que há 12 unidades disponíveis quando o cliente pede 13 e cria o pedido após a confirmação.
+
+[![No chat, o Lino mostra o estoque disponível e confirma a criação do pedido](docs/demo-lino.png)](docs/demo-lino.mp4)
+
+[Ver a demonstração completa (2 min, MP4)](docs/demo-lino.mp4)
+
 ## Como rodar o projeto
 
 ### Pré-requisitos
