@@ -60,25 +60,22 @@ O projeto separa responsabilidades em quatro módulos independentes (sem banco d
 
 ```mermaid
 flowchart TD
-    Web["Chat Web (porta 3000)"] -->|"POST /chat"| Agent["Agente Lino (src/agent/loop.ts)"]
-    Cli["Terminal (npm run cli)"] -->|"sendMessage"| Agent
+    Entrada(["Mensagem do cliente<br/>Web ou terminal"])
+    Contexto["Lino envia ao Claude<br/>mensagem e histórico"]
+    Decisao{"Claude pediu<br/>uma ferramenta?"}
+    Saida(["Resposta no chat<br/>e ferramentas usadas"])
+    Loja["Lino chama a API da loja<br/>pela ferramenta"]
+    Resultado["Lino devolve ao Claude<br/>os dados ou o erro"]
 
-    Agent -->|"1. Histórico + 4 tools"| Claude["Claude Sonnet 5.5 (effort low)"]
-    Claude -->|"stop_reason"| Decision{"Pediu ferramenta?"}
-
-    Decision -->|"end_turn"| Reply["Devolve resposta + toolsCalled"]
-    Decision -->|"refusal / max_tokens / limite"| Fallback["Encerra com explicação segura"]
-    Decision -->|"tool_use"| Tools["Valida e executa em src/tools/"]
-
-    Tools -->|"HTTP (localhost:3001)"| Store["API MuryBeauty (src/api/)"]
-    Store -->|"JSON ou erro (400 / 404 / 422)"| ToolResult["Monta tool_result (is_error se falhar)"]
-    ToolResult -->|"Repete até 8 passos"| Claude
-
-    Reply --> Web
-    Reply --> Cli
-    Fallback --> Web
-    Fallback --> Cli
+    Entrada --> Contexto --> Decisao
+    Decisao -->|"Não"| Saida
+    Decisao -->|"Sim"| Loja
+    Loja --> Resultado --> Decisao
 ```
+
+Quando o cliente pergunta “Qual o status do pedido 1042?”, o Claude pede a ferramenta `get_order_status`. O Lino faz a chamada HTTP `GET /orders/1042` à MuryBeauty e o Claude usa o status retornado para escrever a resposta.
+
+O ciclo tem até **8 passos por mensagem**. Em caso de recusa do provedor ou interrupção pelo limite, o Lino exibe uma mensagem ao cliente.
 
 ### Estrutura de pastas
 
