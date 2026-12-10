@@ -4,6 +4,12 @@ Teste técnico Runflow: **AI Solution Engineer Jr.**
 
 O **Lino** é um agente conversacional em português que atende clientes da loja fictícia **MuryBeauty** por uma página web simples ou pelo terminal. Ele consulta o catálogo, detalha produtos, verifica status e itens de pedidos e cria novos pedidos integrando-se à API da loja por HTTP — sem inventar dados nem fingir ações não suportadas.
 
+> **Como o projeto foi desenvolvido**
+>
+> Desenvolvi o projeto no **T3 Code** seguindo **Spec-Driven Development (SDD)**. Os requisitos, o design e as tarefas foram registrados em `specs/` antes da implementação e orientaram a verificação pelos cenários de aceite.
+>
+> Durante o desenvolvimento, usei **Claude**, **Codex (OpenAI)** e **Antigravity** como apoio. Na aplicação, o Lino usa **Claude Sonnet 5.5** pela API da Anthropic.
+
 ## Como rodar o projeto
 
 ### Pré-requisitos
