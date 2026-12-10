@@ -14,9 +14,9 @@ O **Lino** é um agente conversacional em português que atende clientes da loja
 
 O Lino lista o catálogo, informa que há 12 unidades disponíveis quando o cliente pede 13 e cria o pedido após a confirmação.
 
-[![No chat, o Lino mostra o estoque disponível e confirma a criação do pedido](docs/demo-lino.png)](docs/demo-lino.mp4)
+https://github.com/user-attachments/assets/d6c91c7d-9e3a-42f3-bd15-ca388fd8b32a
 
-[Ver a demonstração completa (2 min, MP4)](docs/demo-lino.mp4)
+[Baixar a demonstração (MP4)](docs/demo-lino.mp4)
 
 ## Como rodar o projeto
 
